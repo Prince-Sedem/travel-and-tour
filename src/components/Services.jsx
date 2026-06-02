@@ -1,90 +1,122 @@
-import { motion } from "framer-motion";
+import { FaPlaneDeparture, FaHotel, FaMapMarkedAlt } from "react-icons/fa";
 
 function Services() {
   const services = [
     {
-      title: "Transport Service",
+      icon: <FaPlaneDeparture />,
+      title: "Tour Packages",
       description:
-        "Reliable and efficient transport solutions for your goods, across all routes.",
-      image: "/images/rhys-moult-7eaFIKeo1MQ-unsplash.jpg",
+        "Explore curated local and international tour experiences designed for unforgettable adventures.",
     },
     {
-      title: "Wholesale",
+      icon: <FaHotel />,
+      title: "Hotel Booking",
       description:
-        "Bulk products handled with care, organized for smooth wholesale operations.",
-      image: "/images/arum-visuals-VnMbc9Szs-E-unsplash.jpg",
+        "Book premium and affordable accommodations near top tourist destinations with ease.",
     },
     {
-      title: "Retail",
+      icon: <FaMapMarkedAlt />,
+      title: "Tour Guide",
       description:
-        "Customer-ready products available for purchase with excellent service.",
-      image: "/images/pexels-tima-miroshnichenko-6169177.jpg",
-    },
-    {
-      title: "Procurement",
-      description:
-        "Strategic sourcing and procurement to ensure your business gets the best.",
-      image: "/images/istockphoto-1849962697-612x612.jpg",
-    },
-    {
-      title: "Tire Sales and Branding Services",
-      description:
-        "Custom Tire Branding & Sales – Boost your brand and sell more with branded tires that get noticed on every road.",
-      image: "/images/tire-servicing.png",
-    },
-    {
-      title: "General Merchant",
-      description:
-        "Versatile trade services covering a wide range of products and goods.",
-      image: "/images/grocery.png",
+        "Professional local guides to help you discover hidden gems and rich cultural experiences.",
     },
   ];
 
   return (
-    <section id="services" className="bg-gray-100 py-24 scroll-mt-28">
-      <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Section Title */}
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold text-gray-900 text-center mb-14"
-        >
-          Our Services
-        </motion.h2>
+    <section id="services" className="relative py-5 bg-gray-100 overflow-hidden">
+      {/* FLOATING PLANE */}
+      <div className="absolute top-20 -left-32 text-blue-300 text-7xl animate-plane z-0">
+        ✈
+      </div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {services.map(function (service, index) {
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: -30 }} // start above
-                whileInView={{ opacity: 1, y: 0 }} // fade down
-                viewport={{ amount: 0.3 }} // triggers when 30% visible
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                whileHover={{ y: -8 }}
-                className="bg-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow"
-              >
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="w-full h-56 object-cover"
-                />
+      {/* SECOND PLANE */}
+      <div className="absolute bottom-20 -right-32 text-blue-300 text-6xl animate-plane-reverse z-0">
+        ✈
+      </div>
 
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-700">{service.description}</p>
-                </div>
-              </motion.div>
-            );
-          })}
+      {/* BACKGROUND BLUR */}
+      <div className="absolute top-0 right-0 w-100 h-100 bg-blue-200 rounded-full blur-3xl opacity-30"></div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+        {/* SECTION HEADER */}
+        <div className="text-center mb-16">
+          <p className="text-blue-600 font-semibold uppercase tracking-[4px] mb-3">
+            Our Services
+          </p>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+            Travel Services Designed
+            <span className="block text-blue-600">For Every Explorer</span>
+          </h2>
+        </div>
+
+        {/* SERVICES GRID */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className="group bg-white/70 backdrop-blur-xl rounded-[30px] p-8 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-white"
+            >
+              {/* ICON */}
+              <div className="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                {service.icon}
+              </div>
+
+              {/* TITLE */}
+              <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition">
+                {service.title}
+              </h3>
+
+              {/* DESCRIPTION */}
+              <p className="text-gray-600 leading-relaxed">
+                {service.description}
+              </p>
+
+              {/* HOVER BORDER EFFECT */}
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-500 rounded-[35px] transition-all duration-500 pointer-events-none"></div>
+            </div>
+          ))}
         </div>
       </div>
+
+      {/* CUSTOM ANIMATIONS */}
+      <style>{`
+        @keyframes planeMove {
+          0% {
+            transform: translateX(0) translateY(0) rotate(10deg);
+          }
+
+          50% {
+            transform: translateX(120vw) translateY(-40px) rotate(15deg);
+          }
+
+          100% {
+            transform: translateX(240vw) translateY(0) rotate(10deg);
+          }
+        }
+
+        @keyframes planeReverse {
+          0% {
+            transform: translateX(0) translateY(0) rotate(-10deg);
+          }
+
+          50% {
+            transform: translateX(-120vw) translateY(40px) rotate(-15deg);
+          }
+
+          100% {
+            transform: translateX(-240vw) translateY(0) rotate(-10deg);
+          }
+        }
+
+        .animate-plane {
+          animation: planeMove 18s linear infinite;
+        }
+
+        .animate-plane-reverse {
+          animation: planeReverse 22s linear infinite;
+        }
+      `}</style>
     </section>
   );
 }

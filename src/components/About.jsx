@@ -1,48 +1,78 @@
-import { motion } from "framer-motion";
+import {
+  FaGlobeAfrica, FaMapMarkedAlt, FaUsers, FaAward,} from "react-icons/fa";
 
 function About() {
   return (
-    <section id="about" className="py-20 bg-gray-50 scroll-mt-28">
-      <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+    <section id="about" className="relative py-24 bg-gray-100 overflow-hidden">
+      {/* TOP BACKGROUND BLUR SHAPE */}
+      <div className="absolute -top-40 -right-40 w-100 h-100 bg-blue-100 rounded-full blur-3xl opacity-40"></div>
 
-        {/* Text Content */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ amount: 0.3 }} // trigger when 30% visible, remove once:true
-          transition={{ duration: 0.8 }}
-          className="md:w-1/2 space-y-6"
-        >
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
-            About Our Company
-          </h2>
-          <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
-            We specialize in providing comprehensive services across multiple industries. 
-            Our expertise includes transport services, wholesale, retail, procurement, 
-            tire branding services, and general merchant activities. We are committed to 
-            delivering quality, reliability, and excellence in every project we handle.
-          </p>
-          <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
-            Whether you need goods transported efficiently, products procured strategically, 
-            or your brand’s tires to stand out, we provide solutions tailored to your needs.
-          </p>
-        </motion.div>
-
-        {/* Image */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ amount: 0.3 }} // trigger when 30% visible
-          transition={{ duration: 0.8 }}
-          className="md:w-1/2"
-        >
+      <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+        {/* LEFT IMAGE SIDE */}
+        <div className="relative">
           <img
-            src="/images/adrian-sulyok-sczNLg6rrhQ-unsplash.jpg"
-            alt="About"
-            className="w-full rounded-3xl shadow-xl object-cover"
+            src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=2070&auto=format&fit=crop"
+            alt="Tour guide"
+            className="w-full h-100 rounded-3xl shadow-xl object-cover"
           />
-        </motion.div>
+        </div>
 
+        {/* RIGHT CONTENT */}
+        <div>
+          <p className="text-blue-600 text-xl font-semibold uppercase tracking-widest mb-3">
+            About Us
+          </p>
+
+          <p className="mt-6 text-gray-600 text-lg leading-relaxed">
+            We are a premium travel and tourist experience company dedicated to
+            helping you explore the most beautiful destinations with ease,
+            comfort, and unforgettable memories. From historical landmarks to
+            nature adventures, we make every journey special.
+          </p>
+
+          {/* FEATURES */}
+          <div className="mt-10 grid sm:grid-cols-2 gap-6">
+            <div className="flex items-start gap-4">
+              <FaGlobeAfrica className="text-blue-600 text-2xl mt-1" />
+              <div>
+                <h4 className="font-semibold text-gray-900">Global Tours</h4>
+                <p className="text-gray-600 text-sm">
+                  Explore destinations across Africa and beyond.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <FaMapMarkedAlt className="text-blue-600 text-2xl mt-1" />
+              <div>
+                <h4 className="font-semibold text-gray-900">Curated Sites</h4>
+                <p className="text-gray-600 text-sm">
+                  Handpicked tourist destinations for best experience.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <FaUsers className="text-blue-600 text-2xl mt-1" />
+              <div>
+                <h4 className="font-semibold text-gray-900">Expert Guides</h4>
+                <p className="text-gray-600 text-sm">
+                  Professional guides for safe and rich experiences.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <FaAward className="text-blue-600 text-2xl mt-1" />
+              <div>
+                <h4 className="font-semibold text-gray-900">Top Rated</h4>
+                <p className="text-gray-600 text-sm">
+                  Trusted by thousands of happy travelers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

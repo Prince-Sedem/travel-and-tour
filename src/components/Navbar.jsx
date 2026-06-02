@@ -6,45 +6,45 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(function () {
-  function onScroll() {
-    const scrollY = window.scrollY;
-    const offset = 140; // navbar height
-    const scrollPosition = scrollY + offset;
+    function onScroll() {
+      const scrollY = window.scrollY;
+      const offset = 140; // navbar height
+      const scrollPosition = scrollY + offset;
 
-    setScrolled(scrollY > 20);
+      setScrolled(scrollY > 20);
 
-    // 🔑 FIX: force Home when near top
-    if (scrollY < 100) {
-      setActive("home");
-      return;
-    }
+      // 🔑 FIX: force Home when near top
+      if (scrollY < 100) {
+        setActive("home");
+        return;
+      }
 
-    const sections = ["home", "services", "about", "contact"];
+      const sections = ["home", "services", "about", "footer"];
 
-    for (let i = sections.length - 1; i >= 0; i--) {
-      const section = document.getElementById(sections[i]);
-      if (!section) continue;
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (!section) continue;
 
-      if (scrollPosition >= section.offsetTop) {
-        setActive(sections[i]);
-        break;
+        if (scrollPosition >= section.offsetTop) {
+          setActive(sections[i]);
+          break;
+        }
       }
     }
-  }
 
-  window.addEventListener("scroll", onScroll);
-  onScroll(); // run on mount
+    window.addEventListener("scroll", onScroll);
+    onScroll(); // run on mount
 
-  return function () {
-    window.removeEventListener("scroll", onScroll);
-  };
-}, []);
+    return function () {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const links = [
     { label: "Home", href: "#home", id: "home" },
     { label: "Services", href: "#services", id: "services" },
     { label: "About", href: "#about", id: "about" },
-    { label: "Contact", href: "#contact", id: "contact" },
+    { label: "Contact", href: "#footer", id: "footer" },
   ];
 
   return (
@@ -53,19 +53,16 @@ function Navbar() {
         ${
           scrolled
             ? "bg-white shadow-md backdrop-blur"
-            : "bg-white/60 backdrop-blur-lg"
+            : "bg-white/80 backdrop-blur-lg"
         }
       `}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-20">
-        
         {/* Logo */}
         <a href="#home">
-          <img
-            src="/images/Fedostar-logo.png"
-            alt="Fedostar Logo"
-            className="w-28 object-contain"
-          />
+          <h2 className="text-3xl font-bold mb-5">
+            Here Ghana<span className="text-blue-600">Tours</span>
+          </h2>
         </a>
 
         {/* Desktop Menu */}
@@ -114,9 +111,17 @@ function Navbar() {
             viewBox="0 0 24 24"
           >
             {isOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             )}
           </svg>
         </button>

@@ -1,85 +1,179 @@
-import { FaMapMarkerAlt, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
-
-
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+} from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 function Footer() {
   return (
-    <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
-        
-        {/* Company Info */}
-        <div className="">
-            <div className="bg-white rounded-full shadow-lg inline-block">
-            <img
-             src="/images/Fedostar-logo.png" 
-             alt="" 
-             className="w-20 h-20 object-contain"
-            />
+    <footer id="footer" className="relative bg-[#07152b] text-white overflow-hidden">
+      {/* BACKGROUND GLOW */}
+      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 blur-3xl rounded-full"></div>
 
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-cyan-400/10 blur-3xl rounded-full"></div>
+
+      {/* FLOATING PLANE */}
+      <div className="absolute top-20 -left-40 text-white/8 text-8xl animate-plane">
+        ✈
+      </div>
+
+      {/* MAIN FOOTER */}
+      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-10">
+        {/* TOP GRID */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-14 border-b border-white/10 pb-14">
+          {/* COMPANY INFO */}
+          <div>
+            <h2 className="text-3xl font-bold mb-5">
+              Here Ghana<span className="text-blue-400">Tours</span>
+            </h2>
+
+            <p className="text-gray-400 leading-relaxed">
+              Discover unforgettable travel experiences, luxury destinations,
+              and guided adventures across the world with our premium travel
+              services.
+            </p>
+
+            {/* SOCIALS */}
+            <div className="flex items-center gap-4 mt-8">
+              <a
+                href="#"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-blue-600 transition flex items-center justify-center"
+              >
+                <FaFacebookF />
+              </a>
+
+              <a
+                href="#"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-pink-500 transition flex items-center justify-center"
+              >
+                <FaInstagram />
+              </a>
+
+              <a
+                href="#"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-black transition flex items-center justify-center"
+              >
+                <FaXTwitter />
+              </a>
+
+              <a
+                href="#"
+                className="w-11 h-11 rounded-full bg-white/10 hover:bg-blue-500 transition flex items-center justify-center"
+              >
+                <FaLinkedinIn />
+              </a>
             </div>
-          <h2 className="text-2xl font-bold text-white">Fedostar Enterprise</h2>
-        </div>
+          </div>
 
-        {/* Quick Links */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-4">Quick Links</h3>
-          <ul className="space-y-2">
-            {["Home", "About", "Services", "Contact"].map((home) => (
-              <li key={home}>
-                <a href={`#${home.toLowerCase()}`} className="hover:text-white transition">
-                  {home}
+          {/* QUICK LINKS */}
+          <div>
+            <h3 className="text-xl font-semibold mb-6">Quick Links</h3>
+
+            <ul className="space-y-4 text-gray-400">
+              <li>
+                <a href="#home" className="hover:text-blue-400 transition">
+                  Home
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
 
-        {/* Services */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-4">Our Services</h3>
-          <ul className="space-y-2">
-            {["Transport", "Wholesale", "Retail", "Procurement", "Tire Branding", "General Merchant"].map((service) => (
-              <li key={service}>
-                <a href="#" className="hover:text-white transition">
-                  {service}
+              <li>
+                <a href="#about" className="hover:text-blue-400 transition">
+                  About Us
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
 
-        {/* Contact */}
-        <div>
-          <h3 className="text-xl font-semibold text-white mb-4">Contact Us</h3>
+              <li>
+                <a href="#services" className="hover:text-blue-400 transition">
+                  Services
+                </a>
+              </li>
 
-          <div className="space-y-3 text-gray-300">
-            <p className="flex items-start gap-3">
-              <FaMapMarkerAlt className="text-yellow-400 mt-1" />
-              <span>
-                5 Bobo Street, Dome <br />
-                Accra, Ghana
-              </span>
+              <li>
+                <a
+                  href="#destinations"
+                  className="hover:text-blue-400 transition"
+                >
+                  Destinations
+                </a>
+              </li>
+
+              <li>
+                <a href="#contact" className="hover:text-blue-400 transition">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* CONTACT */}
+          <div>
+            <h3 className="text-xl font-semibold mb-6">Contact Info</h3>
+
+            <div className="space-y-5 text-gray-400">
+              <div className="flex items-start gap-4">
+                <FaMapMarkerAlt className="text-blue-400 mt-1" />
+                <p>Accra, Ghana</p>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <FaPhoneAlt className="text-blue-400" />
+                <p>+233 24 000 0000</p>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <FaEnvelope className="text-blue-400" />
+                <p>travelgo@email.com</p>
+              </div>
+            </div>
+          </div>
+
+          {/* NEWSLETTER */}
+          <div>
+            <h3 className="text-xl font-semibold mb-6">Newsletter</h3>
+
+            <p className="text-gray-400 mb-6">
+              Subscribe to receive travel updates, exclusive offers, and
+              destination inspiration.
             </p>
-            <p className="flex items-start gap-3">
-              <FaEnvelope t className="text-yellow-400 mt-1" />
-              <span>
-                fedostarenterprise@gmail.com
-              </span>
-            </p>
-            <p className="flex items-start gap-3">
-              <FaPhoneAlt t className="text-green-400 mt-1" />
-              <span>
-                +233 24 078 6972
-              </span>
-            </p>
+
+            {/* INPUT */}
+            <div className="relative">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="w-full bg-white/10 border border-white/10 rounded-2xl px-5 py-4 pr-14 text-white placeholder:text-gray-400 outline-none focus:border-blue-500"
+              />
+
+              <button className="absolute top-1/2 right-3 -translate-y-1/2 w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 transition flex items-center justify-center">
+                <FaPaperPlane />
+              </button>
+            </div>
           </div>
         </div>
 
-      </div>
+        {/* Bottom Bar */}
+        <div className="border-t border-gray-700">
+          <div className="max-w-7xl mx-auto px-7 mt-5 flex flex-col md:flex-row justify-between items-center gap-3 text-gray-500 text-sm">
+            <p>
+              &copy; {new Date().getFullYear()} Ghana Tour. All rights reserved.
+            </p>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-gray-800 text-center text-gray-500 py-6 mt-10">
-        &copy; {new Date().getFullYear()} Fedostar Enterprise. All rights reserved.
+            <p>
+              <span className="font-semibold">Developed by</span>{" "}
+              <a
+                href="mailto:princesedem@yahoo.com"
+                className="underline hover:text-white transition"
+              >
+                Prince Sedem
+              </a>
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
   );

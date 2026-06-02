@@ -4,8 +4,16 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Services from './components/Services'
 import Footer from './components/Footer'
-import Contact from './components/Contact'
 import './App.css'
+import FeaturedTours from './components/FeaturedTours'
+import Blog from './components/Blog'
+import BookingForm from './components/BookingForm'
+import GallerySection from './components/GallerySection'
+import ScrollToTop from './components/ScrollToTop'
+import WhyChooseUs from './components/WhyChooseUs'
+import Partners from './components/Partners'
+import FAQ from './components/FAQ'
+import Testimonials from './components/Testimonials'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -14,9 +22,17 @@ function App() {
     <>
     <Navbar />
     <Hero />
-    <Services />
     <About />
-    <Contact />
+    <Services />
+    <WhyChooseUs />
+    <FeaturedTours />
+    <BookingForm />
+    <Blog />
+    <GallerySection />
+    <Testimonials />
+    <Partners />
+    <FAQ />
+    <ScrollToTop />
     <Footer />
     </>
   )

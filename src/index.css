@@ -3,8 +3,6 @@
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  
-
 }
 
 html {
@@ -14,3 +12,98 @@ body {
   overflow-x: hidden;
 }
 
+/* ANIMATION STYLE */
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* CUSTOM ANIMATION */
+@keyframes planeMove {
+  0% {
+    transform: translateX(0) translateY(0) rotate(10deg);
+  }
+
+  50% {
+    transform: translateX(120vw) translateY(-40px) rotate(15deg);
+  }
+
+  100% {
+    transform: translateX(240vw) translateY(0) rotate(10deg);
+  }
+}
+
+.animate-plane {
+  animation: planeMove 20s linear infinite;
+}
+
+/*Animation for partners*/
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+
+/*Testimonial Animation*/
+        @keyframes testimonialSlide {
+          from {
+            transform: translateX(0);
+          }
+
+          to {
+            transform: translateX(-50%);
+          }
+        }
+
+        @keyframes planeMove {
+          0% {
+            transform: translateX(0) rotate(15deg);
+          }
+
+          50% {
+            transform: translateX(120vw)
+              translateY(-30px)
+              rotate(20deg);
+          }
+
+          100% {
+            transform: translateX(240vw)
+              translateY(0)
+              rotate(15deg);
+          }
+        }
+
+        .animate-testimonial {
+          animation: testimonialSlide 28s linear infinite;
+        }
+
+        .animate-testimonial:hover {
+          animation-play-state: paused;
+        }
+
+        .animate-plane {
+          animation: planeMove 20s linear infinite;
+        }
+
+        @media (max-width: 768px) {
+          .animate-testimonial {
+            animation-duration: 18s;
+          }
+        }
