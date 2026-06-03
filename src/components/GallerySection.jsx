@@ -1,19 +1,11 @@
 import { useState, useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 
 export default function GallerySection() {
   const [selectedImage, setSelectedImage] = useState(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentImages, setCurrentImages] = useState([]);
 
-  useEffect(() => {
-    AOS.init({
-      duration: 800,
-      once: true,
-      disable: "mobile",
-    });
-  }, []);
+
 
   useEffect(() => {
     const handleKey = (e) => {
@@ -91,7 +83,7 @@ export default function GallerySection() {
     <section id="gallery">
       <div className="bg-gray-900 p-6 md:p-12 space-y-16">
         <h1
-          data-aos="fade-up"
+          
           className=" px-4 py-2 rounded-full text-white text-3xl md:text-5xl
             tracking-wide font-bold text-center"
         >
@@ -101,7 +93,7 @@ export default function GallerySection() {
         {/* Wli Falls */}
         <div>
           <h2
-            data-aos="fade-up"
+           
             className="text-white text-2xl md:text-3xl font-bold mb-6"
           >
             Wli Falls
@@ -112,7 +104,7 @@ export default function GallerySection() {
         {/* Cape Coast Castle */}
         <div>
           <h2
-            data-aos="fade-up"
+            
             className="text-white text-2xl md:text-3xl font-bold mb-6"
           >
             Cape Coast Castle
@@ -123,7 +115,7 @@ export default function GallerySection() {
         {/* Kakum National Park */}
         <div>
           <h2
-            data-aos="fade-up"
+            
             className="text-white text-2xl md:text-3xl font-bold mb-6"
           >
             Kakum National Park
