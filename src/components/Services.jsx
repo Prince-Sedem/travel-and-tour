@@ -1,6 +1,18 @@
+import { useEffect } from "react";
 import { FaPlaneDeparture, FaHotel, FaMapMarkedAlt } from "react-icons/fa";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 function Services() {
+  useEffect(() => {
+    AOS.init({
+      duration: 1000,
+      once: false,
+      mirror: true,
+      offset: 100,
+    });
+  }, []);
+
   const services = [
     {
       icon: <FaPlaneDeparture />,
@@ -23,7 +35,10 @@ function Services() {
   ];
 
   return (
-    <section id="services" className="relative py-5 bg-gray-100 overflow-hidden">
+    <section
+      id="services"
+      className="relative py-5 bg-gray-100 overflow-hidden"
+    >
       {/* FLOATING PLANE */}
       <div className="absolute top-20 -left-32 text-blue-300 text-7xl animate-plane z-0">
         ✈
@@ -39,7 +54,7 @@ function Services() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* SECTION HEADER */}
-        <div className="text-center mb-16">
+        <div data-aos="fade-up" className="text-center mb-16">
           <p className="text-blue-600 font-semibold uppercase tracking-[4px] mb-3">
             Our Services
           </p>
@@ -51,72 +66,64 @@ function Services() {
         </div>
 
         {/* SERVICES GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="group bg-white/70 backdrop-blur-xl rounded-[30px] p-8 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-white"
-            >
-              {/* ICON */}
-              <div className="w-16 h-16 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                {service.icon}
+        <div
+          
+          data-aos-delay="200"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
+          {services.map((service, index) => {
+            const bgColors = [
+              "bg-red-100/80",
+              "bg-yellow-200/80",
+              "bg-green-100/80",
+            ];
+
+            const iconColors = [
+              {
+                base: "bg-red-200 text-red-600",
+                hover: "group-hover:bg-red-600 group-hover:text-white",
+              },
+              {
+                base: "bg-yellow-300 text-yellow-700",
+                hover: "group-hover:bg-yellow-500 group-hover:text-white",
+              },
+              {
+                base: "bg-green-200 text-green-600",
+                hover: "group-hover:bg-green-600 group-hover:text-white",
+              },
+            ];
+
+            const color = iconColors[index % iconColors.length];
+
+            return (
+              <div
+                key={index}
+                data-aos="fade-up"
+                className={`relative group backdrop-blur-xl rounded-[30px] p-8 shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 border border-white ${bgColors[index % bgColors.length]}`}
+              >
+                {/* ICON */}
+                <div
+                  className={`w-16 h-16 rounded-2xl flex items-center justify-center text-2xl mb-6 transition-all duration-300 ${color.base} ${color.hover}`}
+                >
+                  {service.icon}
+                </div>
+
+                {/* TITLE */}
+                <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-gray-800 transition">
+                  {service.title}
+                </h3>
+
+                {/* DESCRIPTION */}
+                <p className="text-gray-700 leading-relaxed">
+                  {service.description}
+                </p>
+
+                <div className="absolute inset-0 border-2 border-transparent group-hover:border-gray-400 rounded-[35px] transition-all duration-500 pointer-events-none"></div>
               </div>
-
-              {/* TITLE */}
-              <h3 className="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition">
-                {service.title}
-              </h3>
-
-              {/* DESCRIPTION */}
-              <p className="text-gray-600 leading-relaxed">
-                {service.description}
-              </p>
-
-              {/* HOVER BORDER EFFECT */}
-              <div className="absolute inset-0 border-2 border-transparent group-hover:border-blue-500 rounded-[35px] transition-all duration-500 pointer-events-none"></div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
-
-      {/* CUSTOM ANIMATIONS */}
-      <style>{`
-        @keyframes planeMove {
-          0% {
-            transform: translateX(0) translateY(0) rotate(10deg);
-          }
-
-          50% {
-            transform: translateX(120vw) translateY(-40px) rotate(15deg);
-          }
-
-          100% {
-            transform: translateX(240vw) translateY(0) rotate(10deg);
-          }
-        }
-
-        @keyframes planeReverse {
-          0% {
-            transform: translateX(0) translateY(0) rotate(-10deg);
-          }
-
-          50% {
-            transform: translateX(-120vw) translateY(40px) rotate(-15deg);
-          }
-
-          100% {
-            transform: translateX(-240vw) translateY(0) rotate(-10deg);
-          }
-        }
-
-        .animate-plane {
-          animation: planeMove 18s linear infinite;
-        }
-
-        .animate-plane-reverse {
-          animation: planeReverse 22s linear infinite;
-        }
-      `}</style>
     </section>
   );
 }

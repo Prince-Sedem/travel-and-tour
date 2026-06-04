@@ -103,18 +103,18 @@ Activity: ${formData.activity}`;
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-[35px] p-8 shadow-2xl">
           {/* HEADER */}
           <div className="mb-8">
-            <p className="text-blue-400 uppercase tracking-[4px] text-sm font-semibold mb-3">
+            <p data-aos="fade-up" className="text-blue-400 uppercase tracking-[4px] text-sm font-semibold mb-3">
               Explore Tourist Sites
             </p>
 
-            <h2 className="text-4xl font-bold text-white leading-tight">
+            <h2 data-aos="fade-up" className="text-4xl font-bold text-white leading-tight">
               Plan Your Next
               <span className="block text-blue-400">Tourist Experience</span>
             </h2>
           </div>
 
           {/* FORM GRID */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div data-aos="fade-up" className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* SITE */}
             <div className="bg-white/10 border border-white/10 rounded-2xl px-5 py-4">
               <label className="text-sm text-gray-300">Tourist Site</label>
@@ -181,7 +181,7 @@ Activity: ${formData.activity}`;
             </div>
 
             {/* BUTTON */}
-            <div className="md:col-span-2">
+            <div data-aos="fade-up" className="md:col-span-2">
               <button
                 onClick={handleBooking}
                 disabled={loading}

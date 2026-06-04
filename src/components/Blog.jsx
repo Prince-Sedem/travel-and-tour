@@ -40,15 +40,15 @@ function Blog() {
       <div className="max-w-7xl mx-auto">
         {/* HEADING */}
         <div className="text-center mb-14">
-          <p className="text-blue-600 font-semibold uppercase tracking-widest mb-3">
+          <p data-aos="fade-up" className="text-blue-600 font-semibold uppercase tracking-widest mb-3">
             Travel Blog
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+          <h2 data-aos="fade-up" className="text-4xl md:text-5xl font-bold text-gray-900">
             Latest Travel Articles
           </h2>
 
-          <p className="text-gray-600 mt-4 max-w-2xl mx-auto text-base md:text-lg">
+          <p data-aos="fade-up" className="text-gray-600 mt-4 max-w-2xl mx-auto text-base md:text-lg">
             Discover travel tips, destination guides, and inspiring stories from
             around the world.
           </p>
@@ -59,6 +59,7 @@ function Blog() {
           {blogs.map((blog) => (
             <div
               key={blog.id}
+              data-aos="fade-up"
               className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group"
             >
               {/* IMAGE */}

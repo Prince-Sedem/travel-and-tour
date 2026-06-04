@@ -1,7 +1,8 @@
-import {
-  FaGlobeAfrica, FaMapMarkedAlt, FaUsers, FaAward,} from "react-icons/fa";
+import {FaGlobeAfrica, FaMapMarkedAlt, FaUsers, FaAward,} from "react-icons/fa";
 
 function About() {
+
+
   return (
     <section id="about" className="relative py-24 bg-gray-100 overflow-hidden">
       {/* TOP BACKGROUND BLUR SHAPE */}
@@ -9,7 +10,7 @@ function About() {
 
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
         {/* LEFT IMAGE SIDE */}
-        <div className="relative">
+        <div data-aos="fade-up" className="relative">
           <img
             src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?q=80&w=2070&auto=format&fit=crop"
             alt="Tour guide"
@@ -18,12 +19,12 @@ function About() {
         </div>
 
         {/* RIGHT CONTENT */}
-        <div>
+        <div data-aos="fade-up">
           <p className="text-blue-600 text-xl font-semibold uppercase tracking-widest mb-3">
             About Us
           </p>
 
-          <p className="mt-6 text-gray-600 text-lg leading-relaxed">
+          <p  data-aos="fade-up" className="mt-6 text-gray-600 text-lg leading-relaxed">
             We are a premium travel and tourist experience company dedicated to
             helping you explore the most beautiful destinations with ease,
             comfort, and unforgettable memories. From historical landmarks to
@@ -31,7 +32,7 @@ function About() {
           </p>
 
           {/* FEATURES */}
-          <div className="mt-10 grid sm:grid-cols-2 gap-6">
+          <div data-aos="fade-up" className="mt-10 grid sm:grid-cols-2 gap-6">
             <div className="flex items-start gap-4">
               <FaGlobeAfrica className="text-blue-600 text-2xl mt-1" />
               <div>
@@ -42,7 +43,7 @@ function About() {
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div data-aos="fade-up" className="flex items-start gap-4">
               <FaMapMarkedAlt className="text-blue-600 text-2xl mt-1" />
               <div>
                 <h4 className="font-semibold text-gray-900">Curated Sites</h4>
@@ -52,7 +53,7 @@ function About() {
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div data-aos="fade-up" className="flex items-start gap-4">
               <FaUsers className="text-blue-600 text-2xl mt-1" />
               <div>
                 <h4 className="font-semibold text-gray-900">Expert Guides</h4>
@@ -62,7 +63,7 @@ function About() {
               </div>
             </div>
 
-            <div className="flex items-start gap-4">
+            <div data-aos="fade-up" className="flex items-start gap-4">
               <FaAward className="text-blue-600 text-2xl mt-1" />
               <div>
                 <h4 className="font-semibold text-gray-900">Top Rated</h4>

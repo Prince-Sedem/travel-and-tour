@@ -50,16 +50,16 @@ function FAQ() {
       <div className="relative z-10 max-w-4xl mx-auto px-6">
         {/* HEADER */}
         <div className="text-center mb-14">
-          <p className="text-blue-600 uppercase tracking-[4px] font-semibold mb-3">
+          <p data-aos="fade-up" className="text-blue-600 uppercase tracking-[4px] font-semibold mb-3">
             Frequently Asked Questions
           </p>
 
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+          <h2 data-aos="fade-up" className="text-4xl md:text-5xl font-bold text-gray-900">
             Planning a Trip to
             <span className="block text-blue-600">Ghana?</span>
           </h2>
 
-          <p className="mt-5 text-gray-600 max-w-2xl mx-auto">
+          <p data-aos="fade-up" className="mt-5 text-gray-600 max-w-2xl mx-auto">
             Find answers to common questions travelers ask before visiting Ghana
             and exploring its beautiful destinations.
           </p>
@@ -70,6 +70,7 @@ function FAQ() {
           {faqs.map((faq, index) => (
             <div
               key={index}
+              data-aos="fade-up"
               className="bg-white rounded-3xl shadow-md overflow-hidden"
             >
               <button
@@ -99,7 +100,7 @@ function FAQ() {
         </div>
 
         {/* CONTACT BOX */}
-        <div className="mt-12 bg-blue-600 rounded-3xl p-8 text-center text-white shadow-xl">
+        <div data-aos="fade-up" className="mt-12 bg-blue-600 rounded-3xl p-8 text-center text-white shadow-xl">
           <h3 className="text-2xl font-bold mb-3">Still Have Questions?</h3>
 
           <p className="text-blue-100 mb-6">
@@ -109,7 +110,7 @@ function FAQ() {
           <div className="inline-flex items-center gap-3 bg-white text-blue-600 px-8 py-4 rounded-full shadow-lg">
             <FaPhoneAlt className="text-2xl text-green-500" />
 
-            <div className="text-left">
+            <div data-aos="fade-up" className="text-left">
               <p className="text-xs uppercase tracking-wider text-gray-500">
                 Call Us
               </p>

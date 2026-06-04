@@ -72,13 +72,13 @@ function Hero() {
         </p>
 
         {/* HEADING */}
-        <h1 className="text-5xl md:text-7xl mt-5 font-extrabold leading-tight">
+        <h1 data-aos="zoom-in" className="text-5xl md:text-7xl mt-5 font-extrabold leading-tight">
           Tour
           <span className="block text-blue-600">With Us</span>
         </h1>
 
         {/* DESCRIPTION */}
-        <p className="mt-6 text-lg text-gray-200 max-w-2xl mx-auto">
+        <p data-aos="fade-up" className="mt-6 text-lg text-gray-200 max-w-2xl mx-auto">
           Experience unforgettable journeys, luxury escapes, and curated tours
           designed for every kind of traveler.
         </p>
@@ -87,6 +87,7 @@ function Hero() {
         <div className="mt-10 flex flex-col sm:flex-row gap-5 justify-center">
           <a
             href="#featured-tours"
+            data-aos="fade-up"
             className="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-full font-semibold transition"
           >
             Explore Tours
@@ -94,6 +95,7 @@ function Hero() {
 
           <a
             href="#book"
+            data-aos="fade-up"
             className="border border-white hover:bg-white hover:text-black px-8 py-4 rounded-full font-semibold transition"
           >
             Book Now
@@ -101,7 +103,7 @@ function Hero() {
         </div>
 
         {/* 📊 COUNT UP STATS */}
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-10">
+        <div data-aos="fade-up" className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-10">
           <div>
             <h2 className="text-4xl font-bold">
               {startCount && <CountUp end={15000} duration={3} />}+

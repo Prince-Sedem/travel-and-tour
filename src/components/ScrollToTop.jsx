@@ -53,7 +53,7 @@ function ScrollToTop() {
       >
         <button
           onClick={scrollToTop}
-          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:scale-110 transition"
+          className="relative flex items-center justify-center w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:scale-110 transition animate-bounce"
         >
           {/* SVG Progress Ring */}
           <svg

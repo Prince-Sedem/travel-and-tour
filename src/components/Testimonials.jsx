@@ -52,17 +52,17 @@ function Testimonials() {
 
       <div className="relative z-10">
         {/* HEADER */}
-        <div className="text-center mb-12 md:mb-16 px-6">
+        <div data-aos="fade-up" className="text-center mb-12 md:mb-16 px-6">
           <p className="text-blue-600 uppercase tracking-[4px] font-semibold mb-3">
             Testimonials
           </p>
 
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900">
+          <h2 data-aos="fade-up" className="text-3xl md:text-5xl font-bold text-gray-900">
             What Our Travelers
             <span className="block text-blue-600">Say About Us</span>
           </h2>
 
-          <p className="mt-5 text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
+          <p data-aos="fade-up" className="mt-5 text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
             Hear from travelers who have explored Ghana and experienced
             unforgettable adventures with us.
           </p>

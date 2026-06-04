@@ -16,6 +16,8 @@ import FAQ from './components/FAQ'
 import Testimonials from './components/Testimonials'
 
 function App() {
+
+  
   const [count, setCount] = useState(0)
 
   return (

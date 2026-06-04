@@ -107,3 +107,42 @@ body {
             animation-duration: 18s;
           }
         }
+
+
+
+        /*Service Animation*/
+         @keyframes planeMove {
+          0% {
+            transform: translateX(0) translateY(0) rotate(10deg);
+          }
+
+          50% {
+            transform: translateX(120vw) translateY(-40px) rotate(15deg);
+          }
+
+          100% {
+            transform: translateX(240vw) translateY(0) rotate(10deg);
+          }
+        }
+
+        @keyframes planeReverse {
+          0% {
+            transform: translateX(0) translateY(0) rotate(-10deg);
+          }
+
+          50% {
+            transform: translateX(-120vw) translateY(40px) rotate(-15deg);
+          }
+
+          100% {
+            transform: translateX(-240vw) translateY(0) rotate(-10deg);
+          }
+        }
+
+        .animate-plane {
+          animation: planeMove 18s linear infinite;
+        }
+
+        .animate-plane-reverse {
+          animation: planeReverse 22s linear infinite;
+        }

@@ -38,7 +38,7 @@ function WhyChooseUs() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* HEADER */}
-        <div className="text-center mb-16">
+        <div data-aos="fade-up" className="text-center mb-16">
           <p className="text-blue-600 font-semibold uppercase tracking-[4px] mb-3">
             Why Choose Us
           </p>
@@ -61,7 +61,11 @@ function WhyChooseUs() {
           {/* LEFT CONTENT (FEATURES) */}
           <div className="space-y-10">
             {features.map((feature, index) => (
-              <div key={index} className="flex gap-5 items-start">
+              <div
+                key={index}
+                data-aos="fade-up"
+                className="flex gap-5 items-start"
+              >
                 {/* ICON */}
                 <div className="text-blue-600 text-2xl mt-1">
                   {feature.icon}
@@ -82,7 +86,10 @@ function WhyChooseUs() {
           </div>
 
           {/* RIGHT FLOATING CIRCLES */}
-          <div className="relative h-[520px] flex items-center justify-center">
+          <div
+            data-aos="zoom-in"
+            className="relative h-130 flex items-center justify-center"
+          >
             {/* BIG CENTER IMAGE */}
             <img
               src={images[0]}
