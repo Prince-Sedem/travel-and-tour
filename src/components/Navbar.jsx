@@ -61,7 +61,7 @@ function Navbar() {
         {/* Logo */}
         <a href="#home">
           <h2 className="text-3xl font-bold mb-5">
-            Here Ghana<span className="text-blue-600">Tours</span>
+            Here is Ghana<span className="text-blue-600">Tours</span>
           </h2>
         </a>
 

@@ -29,7 +29,7 @@ function Footer() {
           {/* COMPANY INFO */}
           <div>
             <h2 className="text-3xl font-bold mb-5">
-              Here Ghana<span className="text-blue-400">Tours</span>
+              Here is Ghana<span className="text-blue-400">Tours</span>
             </h2>
 
             <p className="text-gray-400 leading-relaxed">
@@ -122,12 +122,12 @@ function Footer() {
 
               <div className="flex items-center gap-4">
                 <FaPhoneAlt className="text-blue-400" />
-                <p>+233 24 000 0000</p>
+                <p>+233 24 755 2111</p>
               </div>
 
               <div className="flex items-center gap-4">
                 <FaEnvelope className="text-blue-400" />
-                <p>travelgo@email.com</p>
+                <p>hereisghanatour@email.com</p>
               </div>
             </div>
           </div>
