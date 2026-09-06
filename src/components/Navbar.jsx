@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 function Navbar() {
@@ -8,12 +9,11 @@ function Navbar() {
   useEffect(function () {
     function onScroll() {
       const scrollY = window.scrollY;
-      const offset = 140; // navbar height
+      const offset = 140;
       const scrollPosition = scrollY + offset;
 
       setScrolled(scrollY > 20);
 
-      // 🔑 FIX: force Home when near top
       if (scrollY < 100) {
         setActive("home");
         return;
@@ -33,7 +33,7 @@ function Navbar() {
     }
 
     window.addEventListener("scroll", onScroll);
-    onScroll(); // run on mount
+    onScroll();
 
     return function () {
       window.removeEventListener("scroll", onScroll);
@@ -49,19 +49,32 @@ function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300
-        ${
-          scrolled
-            ? "bg-white shadow-md backdrop-blur"
-            : "bg-white/80 backdrop-blur-lg"
-        }
-      `}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white shadow-md backdrop-blur"
+          : "bg-white/80 backdrop-blur-lg"
+      }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-20">
-        {/* Logo */}
-        <a href="#home">
-          <h2 className="text-3xl font-bold mb-5">
-            Here is Ghana<span className="text-blue-600">Tours</span>
+
+        {/* Logo + Company Name */}
+        <a
+          href="#home"
+          className="flex items-center gap-3"
+        >
+          {/* Logo Space */}
+          <div className="w-12 h-12 flex items-center justify-center rounded-full overflow-hidden">
+            <img
+              src="/images/abib(travelandtour).png"
+              alt="Abib Travel and Tours Logo"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          {/* Company Name */}
+          <h2 className="text-2xl md:text-3xl font-bold">
+            Abib
+            <span className="text-blue-600">Travel and Tours</span>
           </h2>
         </a>
 
@@ -74,20 +87,18 @@ function Navbar() {
               <li key={item.id} className="relative">
                 <a
                   href={item.href}
-                  className={`transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400
-                    ${
-                      isActive
-                        ? "text-blue-500"
-                        : "text-gray-700 hover:text-blue-400"
-                    }
-                  `}
+                  className={`transition focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                    isActive
+                      ? "text-blue-500"
+                      : "text-gray-700 hover:text-blue-400"
+                  }`}
                 >
                   {item.label}
 
                   <span
-                    className={`absolute left-0 -bottom-1 h-0.5 bg-blue-400 transition-all duration-300
-                      ${isActive ? "w-full" : "w-0"}
-                    `}
+                    className={`absolute left-0 -bottom-1 h-0.5 bg-blue-400 transition-all duration-300 ${
+                      isActive ? "w-full" : "w-0"
+                    }`}
                   ></span>
                 </a>
               </li>
@@ -129,9 +140,9 @@ function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300
-          ${isOpen ? "max-h-96" : "max-h-0"}
-        `}
+        className={`md:hidden overflow-hidden transition-all duration-300 ${
+          isOpen ? "max-h-96" : "max-h-0"
+        }`}
       >
         <ul className="bg-white px-6 py-8 space-y-6 font-medium">
           {links.map(function (item) {
@@ -139,13 +150,11 @@ function Navbar() {
               <li key={item.id}>
                 <a
                   href={item.href}
-                  className={`block text-lg transition
-                    ${
-                      active === item.id
-                        ? "text-blue-500"
-                        : "text-gray-700 hover:text-blue-400"
-                    }
-                  `}
+                  className={`block text-lg transition ${
+                    active === item.id
+                      ? "text-blue-500"
+                      : "text-gray-700 hover:text-blue-400"
+                  }`}
                   onClick={function () {
                     setIsOpen(false);
                   }}
@@ -162,3 +171,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

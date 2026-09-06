@@ -29,7 +29,7 @@ function Footer() {
           {/* COMPANY INFO */}
           <div>
             <h2 className="text-3xl font-bold mb-5">
-              Here is Ghana<span className="text-blue-400">Tours</span>
+              Abib<span className="text-blue-400">Travel and Tours</span>
             </h2>
 
             <p className="text-gray-400 leading-relaxed">
@@ -127,7 +127,7 @@ function Footer() {
 
               <div className="flex items-center gap-4">
                 <FaEnvelope className="text-blue-400" />
-                <p>hereisghanatour@email.com</p>
+                <p>abibtraveltour@email.com</p>
               </div>
             </div>
           </div>
@@ -160,7 +160,7 @@ function Footer() {
         <div className="border-t border-gray-700">
           <div className="max-w-7xl mx-auto px-7 mt-5 flex flex-col md:flex-row justify-between items-center gap-3 text-gray-500 text-sm">
             <p>
-              &copy; {new Date().getFullYear()} Ghana Tour. All rights reserved.
+              &copy; {new Date().getFullYear()} Abib Travel and Tour. All rights reserved.
             </p>
 
             <p>
