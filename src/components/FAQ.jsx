@@ -116,10 +116,10 @@ function FAQ() {
               </p>
 
               <a
-                href="tel:+233247552111"
+                href="tel:+233548030228"
                 className="font-bold text-sm md:text-lg hover:text-blue-700 transition"
               >
-                +233 24 755 2111
+                +233 54 803 0228
               </a>
             </div>
           </div>

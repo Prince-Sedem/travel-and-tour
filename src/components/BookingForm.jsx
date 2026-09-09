@@ -49,7 +49,7 @@ Visit Date: ${formData.visitDate}
 Visitors: ${formData.visitors}
 Activity: ${formData.activity}`;
 
-      const whatsappUrl = `https://wa.me/233XXXXXXXXX?text=${encodeURIComponent(
+      const whatsappUrl = `https://wa.me/12023691562?text=${encodeURIComponent(
         message,
       )}`;
 

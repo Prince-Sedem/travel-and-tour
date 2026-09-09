@@ -117,12 +117,12 @@ function Footer() {
             <div className="space-y-5 text-gray-400">
               <div className="flex items-start gap-4">
                 <FaMapMarkerAlt className="text-blue-400 mt-1" />
-                <p>Accra, Ghana</p>
+                <p>Fifth Link Rd, Accra</p>
               </div>
 
               <div className="flex items-center gap-4">
                 <FaPhoneAlt className="text-blue-400" />
-                <p>+233 24 755 2111</p>
+                <p>+1 202 369 1562 / 054 803 0228</p>
               </div>
 
               <div className="flex items-center gap-4">
