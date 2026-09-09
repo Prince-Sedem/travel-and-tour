@@ -1,5 +1,5 @@
 import React from "react";
-import { FaStar } from "react-icons/fa";
+import { FaStar, FaPen } from "react-icons/fa";
 
 function Testimonials() {
   const testimonials = [
@@ -37,12 +37,21 @@ function Testimonials() {
     },
   ];
 
+  // Add your Google Form link here
+const googleFormLink =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd95yt_dcR1KPIKy5dKntnHo5QIrzLmcLKUXE3mNjyON7Nsfg/viewform";
+
   const sliderTestimonials = [...testimonials, ...testimonials];
+
+  const handleReviewClick = () => {
+    window.open(googleFormLink, "_blank", "noopener,noreferrer");
+  };
 
   return (
     <section className="relative py-20 md:py-24 bg-gray-50 overflow-hidden">
       {/* BACKGROUND BLURS */}
       <div className="absolute top-0 left-0 w-72 md:w-96 h-72 md:h-96 bg-blue-200/30 rounded-full blur-3xl"></div>
+
       <div className="absolute bottom-0 right-0 w-72 md:w-96 h-72 md:h-96 bg-sky-200/30 rounded-full blur-3xl"></div>
 
       {/* FLOATING AIRPLANE */}
@@ -57,12 +66,18 @@ function Testimonials() {
             Testimonials
           </p>
 
-          <h2 data-aos="fade-up" className="text-3xl md:text-5xl font-bold text-gray-900">
+          <h2
+            data-aos="fade-up"
+            className="text-3xl md:text-5xl font-bold text-gray-900"
+          >
             What Our Travelers
             <span className="block text-blue-600">Say About Us</span>
           </h2>
 
-          <p data-aos="fade-up" className="mt-5 text-gray-600 max-w-2xl mx-auto text-sm md:text-base">
+          <p
+            data-aos="fade-up"
+            className="mt-5 text-gray-600 max-w-2xl mx-auto text-sm md:text-base"
+          >
             Hear from travelers who have explored Ghana and experienced
             unforgettable adventures with us.
           </p>
@@ -75,7 +90,7 @@ function Testimonials() {
               <div
                 key={index}
                 className="w-70 sm:w-[320px] md:w-87.5 shrink-0 bg-white/70 backdrop-blur-xl border
-                  border-white rounded-3xl md:rounded-[30px] p-6 md:p-8 shadow-lg "
+                  border-white rounded-3xl md:rounded-[30px] p-6 md:p-8 shadow-lg"
               >
                 {/* STARS */}
                 <div className="flex gap-1 mb-4 text-yellow-400">
@@ -102,19 +117,47 @@ function Testimonials() {
                       {item.name}
                     </h4>
 
-                    {/* FLAG IMAGE */}
+                    {/* FLAG */}
                     <div className="flex items-center gap-2 text-xs md:text-sm text-gray-500">
                       <img
                         src={item.flag}
                         alt={item.country}
                         className="w-5 h-4 rounded-sm object-cover"
                       />
+
                       <span>{item.country}</span>
                     </div>
                   </div>
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* GIVE A REVIEW */}
+        <div
+          data-aos="fade-up"
+          className="mt-14 md:mt-16 text-center px-6"
+        >
+          <div className="max-w-2xl mx-auto">
+            <h3 className="text-2xl md:text-3xl font-bold text-gray-900">
+              Have You Traveled With Us?
+            </h3>
+
+            <p className="mt-3 text-gray-600 text-sm md:text-base">
+              We'd love to hear about your experience. Share your story and
+              help other travelers discover their next unforgettable journey.
+            </p>
+
+            <button
+              onClick={handleReviewClick}
+              className="mt-6 inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white
+                font-semibold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl
+                transition-all duration-300 hover:-translate-y-1"
+            >
+              <FaPen className="text-sm" />
+              Give Us a Review
+            </button>
           </div>
         </div>
       </div>
