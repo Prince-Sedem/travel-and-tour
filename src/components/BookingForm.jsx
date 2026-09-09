@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   FaMapMarkedAlt,
   FaCalendarAlt,
@@ -17,6 +17,8 @@ function BookingForm() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
+  const dateInputRef = useRef(null);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -24,6 +26,18 @@ function BookingForm() {
     });
   };
 
+  // OPEN DATE PICKER
+  const openDatePicker = () => {
+    if (dateInputRef.current) {
+      if (typeof dateInputRef.current.showPicker === "function") {
+        dateInputRef.current.showPicker();
+      } else {
+        dateInputRef.current.focus();
+      }
+    }
+  };
+
+  // BOOKING FUNCTION
   const handleBooking = () => {
     if (
       !formData.location ||
@@ -46,50 +60,18 @@ Activity: ${formData.activity}`;
 
     const encodedMessage = encodeURIComponent(message);
 
-    // WhatsApp number
-    const phoneNumber = "12023691562";
-
-    // Detect mobile devices
-    const isMobile =
-      /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(
-        navigator.userAgent
-      );
-
-    /*
-      On mobile:
-      Use the WhatsApp app scheme first.
-
-      On desktop:
-      Use WhatsApp Web.
-    */
-    const whatsappAppUrl = `whatsapp://send?phone=${phoneNumber}&text=${encodedMessage}`;
-    const whatsappWebUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    // WhatsApp Click-to-Chat link
+    const whatsappUrl = `https://wa.me/12023691562?text=${encodedMessage}`;
 
     setSuccess(true);
 
-    /*
-      Give the success animation a short moment,
-      then redirect directly rather than opening a popup.
-    */
+    // Short success animation before redirecting
     setTimeout(() => {
-      if (isMobile) {
-        // Try opening the WhatsApp application
-        window.location.href = whatsappAppUrl;
-
-        /*
-          If WhatsApp isn't installed, fall back to WhatsApp Web.
-          The timeout gives the app a chance to open first.
-        */
-        setTimeout(() => {
-          window.location.href = whatsappWebUrl;
-        }, 1200);
-      } else {
-        // Desktop / laptop
-        window.location.href = whatsappWebUrl;
-      }
-
       setLoading(false);
       setSuccess(false);
+
+      // Direct navigation to WhatsApp
+      window.location.href = whatsappUrl;
     }, 500);
   };
 
@@ -207,18 +189,27 @@ Activity: ${formData.activity}`;
             </div>
 
             {/* DATE */}
-            <div className="bg-white/10 border border-white/10 rounded-2xl px-5 py-4">
-              <label className="text-sm text-gray-300">
+            <div
+              onClick={openDatePicker}
+              className="bg-white/10 border border-white/10 rounded-2xl px-5 py-4 cursor-pointer"
+            >
+              <label className="text-sm text-gray-300 block mb-1">
                 Visit Date
               </label>
 
-              <input
-                type="date"
-                name="visitDate"
-                value={formData.visitDate}
-                onChange={handleChange}
-                className="bg-transparent w-full text-white font-semibold outline-none"
-              />
+              <div className="relative flex items-center">
+                <FaCalendarAlt className="absolute left-0 text-blue-400 text-lg pointer-events-none" />
+
+                <input
+                  ref={dateInputRef}
+                  type="date"
+                  name="visitDate"
+                  value={formData.visitDate}
+                  onChange={handleChange}
+                  onClick={(e) => e.stopPropagation()}
+                  className="bg-transparent w-full text-white font-semibold outline-none pl-8 pr-2 cursor-pointer appearance-none"
+                />
+              </div>
             </div>
 
             {/* VISITORS */}
