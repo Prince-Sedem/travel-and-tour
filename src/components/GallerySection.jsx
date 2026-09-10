@@ -35,25 +35,31 @@ export default function GallerySection() {
   };
 
   // ================= Images =================
-  const financingdevImages = [
-    "/images/wli-falls.png",
-    "/images/capecoast-castle.png",
-    "/images/kakum-park.png",
-    "/images/kwame-nkrumah-museum.png",
+  const airportImages = [
+    "/images/airport-pickup.jpg",
+    "/images/airport-pickup2.jpg",
+    "/images/airport-pickup3.jpg",
+    "/images/airport-pickup4.jpg",
+    "/images/airport-pickup5.jpg",
+    "/images/airport-pickup6.jpg",
+    "/images/airport-pickup7.jpg",
+    "/images/airport-pickup8.jpg",
   ];
 
-  const unwomencommImages = [
-    "/images/capecoast-castle.png",
-    "/images/kwame-nkrumah-museum.png",
-    "/images/kakum-park.png",
-    "/images/wli-falls.png",
+  const nationalmuseumImages = [
+    "/images/museum1.jpg",
+    "/images/museum.jpg",
+    "/images/museum6.jpg",
+    "/images/museum3.jpg",
+    "/images/museum4.jpg",
+    "/images/museum5.jpg",
+    "/images/museum7.jpg",
+    "/images/museum8.jpg",
   ];
 
   const unsocialdevImages = [
     "/images/kakum-park.png",
-    "/images/kwame-nkrumah-museum.png",
-    "/images/wli-falls.png",
-    "/images/capecoast-castle.png",
+ 
   ];
 
   // ================= IMAGE GRID =================
@@ -91,26 +97,26 @@ export default function GallerySection() {
           OUR <span className=" text-blue-600">GALLERY </span>
         </h1>
 
-        {/* Wli Falls */}
+        {/* Airport Pickups */}
         <div>
           <h2
             data-aos="fade-up"
             className="text-white text-2xl md:text-3xl font-bold mb-6"
           >
-            Wli Falls
+            Airport Pickups
           </h2>
-          <ImageGrid images={financingdevImages} />
+          <ImageGrid images={airportImages} />
         </div>
 
-        {/* Cape Coast Castle */}
+        {/* National Museum of Ghana */}
         <div>
           <h2
             data-aos="fade-up"
             className="text-white text-2xl md:text-3xl font-bold mb-6"
           >
-            Cape Coast Castle
+            National Museum of Ghana
           </h2>
-          <ImageGrid images={unsocialdevImages} />
+          <ImageGrid images={nationalmuseumImages} />
         </div>
 
         {/* Kakum National Park */}
@@ -121,7 +127,7 @@ export default function GallerySection() {
           >
             Kakum National Park
           </h2>
-          <ImageGrid images={unwomencommImages} />
+          <ImageGrid images={unsocialdevImages} />
         </div>
 
         {/* ================= MODAL ================= */}
