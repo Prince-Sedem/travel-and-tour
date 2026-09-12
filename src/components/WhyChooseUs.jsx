@@ -23,11 +23,10 @@ function WhyChooseUs() {
   ];
 
   const images = [
-    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600",
-    "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?q=80&w=600",
-    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=600",
-    "https://images.unsplash.com/photo-1493558103817-58b2924bce98?q=80&w=600",
-    "https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=600",
+    "/images/airport-pickup.jpg",
+    "/images/castle2.jpg",
+    "/images/independencesquare2.jpg",
+    "/images/kwamenkrumah-park4.jpg",
   ];
 
   return (
@@ -111,7 +110,7 @@ function WhyChooseUs() {
             />
 
             <img
-              src={images[4]}
+              src={images[1]}
               className="w-32 h-32 rounded-full object-cover shadow-xl absolute animate-bounce"
               style={{ top: "20%", right: "0%" }}
             />
