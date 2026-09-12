@@ -57,9 +57,55 @@ export default function GallerySection() {
     "/images/museum8.jpg",
   ];
 
-  const unsocialdevImages = [
-    "/images/kakum-park.png",
- 
+  const kwamenkrumahImages = [
+    "/images/kwamenkrumah-park1.jpg",
+    "/images/kwamenkrumah-park2.jpg",
+    "/images/kwamenkrumah-park3.jpg",
+    "/images/kwamenkrumah-park4.jpg",
+    "/images/kwamenkrumah-park5.jpg",
+    "/images/kwamenkrumah-park6.jpg",
+    "/images/kwamenkrumah-park7.jpg",
+    "/images/kwamenkrumah-park8.jpg",
+  ];
+  const independencesquareImages = [
+    "/images/independencesquare1.jpg",
+    "/images/independencesquare2.jpg",
+    "/images/independencesquare3.jpg",
+    "/images/independencesquare4.jpg",
+    "/images/independencesquare5.jpg",
+    "/images/independencesquare6.jpg",
+    "/images/independencesquare7.jpg",
+    "/images/independencesquare8.jpg",
+  ];
+  const propertyvisitImages = [
+    "/images/property-housing1.jpg",
+    "/images/property-housing2.jpg",
+    "/images/property-housing3.jpg",
+    "/images/property-housing4.jpg",
+    "/images/property-housing5.jpg",
+    "/images/property-housing6.jpg",
+    "/images/property-housing7.jpg",
+    "/images/property-housing10.jpg",
+  ];
+  const capecoastcastleImages = [
+    "/images/castle1.jpg",
+    "/images/castle2.jpg",
+    "/images/castle3.jpg",
+    "/images/castle4.jpg",
+    "/images/castle5.jpg",
+    "/images/castle6.jpg",
+    "/images/castle7.jpg",
+    "/images/castle8.jpg",
+  ];
+  const riverparkImages = [
+    "/images/ancestral-riverpark1.jpg",
+    "/images/ancestral-riverpark2.jpg",
+    "/images/ancestral-riverpark3.jpg",
+    "/images/ancestral-riverpark4.jpg",
+    "/images/ancestral-riverpark5.jpg",
+    "/images/ancestral-riverpark6.jpg",
+    "/images/ancestral-riverpark7.jpg",
+    "/images/ancestral-riverpark8.jpg",
   ];
 
   // ================= IMAGE GRID =================
@@ -119,15 +165,48 @@ export default function GallerySection() {
           <ImageGrid images={nationalmuseumImages} />
         </div>
 
-        {/* Kakum National Park */}
+        {/* Kwame Nkrumah Memorial Park */}
         <div>
           <h2
             data-aos="fade-up"
             className="text-white text-2xl md:text-3xl font-bold mb-6"
           >
-            Kakum National Park
+            Kwame Nkrumah Memorial Park
           </h2>
-          <ImageGrid images={unsocialdevImages} />
+          <ImageGrid images={kwamenkrumahImages} />
+        </div>
+
+        {/* Independence Square */}
+        <div>
+          <h2
+            data-aos="fade-up"
+            className="text-white text-2xl md:text-3xl font-bold mb-6"
+          >
+            Independence Square
+          </h2>
+          <ImageGrid images={independencesquareImages} />
+        </div>
+
+        {/* Cape Coast Castle */}
+        <div>
+          <h2
+            data-aos="fade-up"
+            className="text-white text-2xl md:text-3xl font-bold mb-6"
+          >
+            Cape Coast Castle
+          </h2>
+          <ImageGrid images={capecoastcastleImages} />
+        </div>
+
+        {/* River Park */}
+        <div>
+          <h2
+            data-aos="fade-up"
+            className="text-white text-2xl md:text-3xl font-bold mb-6"
+          >
+            Ancestral River Park
+          </h2>
+          <ImageGrid images={riverparkImages} />
         </div>
 
         {/* ================= MODAL ================= */}
