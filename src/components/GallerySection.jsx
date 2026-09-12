@@ -197,6 +197,16 @@ export default function GallerySection() {
           </h2>
           <ImageGrid images={capecoastcastleImages} />
         </div>
+        {/* Property Visit */}
+        <div>
+          <h2
+            data-aos="fade-up"
+            className="text-white text-2xl md:text-3xl font-bold mb-6"
+          >
+            Property Visit
+          </h2>
+          <ImageGrid images={propertyvisitImages} />
+        </div>
 
         {/* River Park */}
         <div>
