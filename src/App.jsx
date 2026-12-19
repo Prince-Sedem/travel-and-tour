@@ -14,6 +14,7 @@ import WhyChooseUs from './components/WhyChooseUs'
 import Partners from './components/Partners'
 import FAQ from './components/FAQ'
 import Testimonials from './components/Testimonials'
+import UnderConstruction from './components/UnderConstruction'
 
 function App() {
 
@@ -22,11 +23,13 @@ function App() {
 
   return (
     <>
-    <Navbar />
+    <UnderConstruction />
+    {/* Existing components temporarily disabled */}
+    {/* <Navbar />
     <Hero />
     <About />
     <Services />
-    <WhyChooseUs />
+    <WhyChooseUs /> 
     <FeaturedTours />
     <BookingForm />
     <Blog />
@@ -35,7 +38,8 @@ function App() {
     <Partners />
     <FAQ />
     <ScrollToTop />
-    <Footer />
+    <Footer /> 
+    */}
     </>
   )
 }
